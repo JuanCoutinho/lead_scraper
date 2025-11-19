@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  search: one
+  source: MyString
+  action: MyString
+  status: MyString
+  response_data: 
+  error_message: MyText
+  duration_ms: 1
+
+two:
+  search: two
+  source: MyString
+  action: MyString
+  status: MyString
+  response_data: 
+  error_message: MyText
+  duration_ms: 1

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= content_for(:title) || "Lead Scraper" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Lead Scraper">
+  <meta name="mobile-web-app-capable" content="yes">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <%= yield :head %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+
+<%#
+    AETHER-MOD:
+    1. O `body` agora define o ambiente. `bg-zinc-50` (ou bg-gray-50)
+       cria a "superfície" para nossos cards flutuarem (Princípio 4).
+    2. `antialiased` é obrigatório para uma tipografia nítida (Princípio 2).
+  %>
+<body class="bg-zinc-50 antialiased">
+<%#
+      AETHER-MOD:
+      1. O espaçamento `py-24` é intencional e cria "respiro" (Princípio 3).
+         Chega de números mágicos como 'mt-28'.
+      2. `max-w-6xl` é bom, mas vamos mover o container para cá, não no layout.
+         A tag <main> é para o conteúdo principal.
+    %>
+<main class="container mx-auto max-w-6xl py-24 px-5">
+  <%= yield %>
+</main>
+</body>
+</html>

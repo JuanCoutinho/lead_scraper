@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  query: MyString
+  location: MyString
+  category: MyString
+  status: 1
+  total_results: 1
+  companies_found: 1
+  whatsapp_found: 1
+  started_at: 2025-11-15 10:48:21
+  completed_at: 2025-11-15 10:48:21
+  error_message: MyText
+  search_params: 
+
+two:
+  query: MyString
+  location: MyString
+  category: MyString
+  status: 1
+  total_results: 1
+  companies_found: 1
+  whatsapp_found: 1
+  started_at: 2025-11-15 10:48:21
+  completed_at: 2025-11-15 10:48:21
+  error_message: MyText
+  search_params: 

@@ -1,0 +1,91 @@
+<div class="max-w-7xl mx-auto py-8 px-4">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Empresas Encontradas</h1>
+    <%= link_to "Exportar CSV", companies_path(format: :csv, q: params[:q]), class: "bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200" %>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+    <%= search_form_for @q, class: "space-y-4" do |f| %>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <%= f.label :name_cont, "Nome da Empresa", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.text_field :name_cont, placeholder: "Buscar por nome", class: "w-full px-3 py-2 border border-gray-300 rounded-lg" %>
+        </div>
+        <div>
+          <%= f.label :city_cont, "Cidade", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.text_field :city_cont, placeholder: "Buscar por cidade", class: "w-full px-3 py-2 border border-gray-300 rounded-lg" %>
+        </div>
+        <div>
+          <%= f.label :category_cont, "Categoria", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.text_field :category_cont, placeholder: "Buscar por categoria", class: "w-full px-3 py-2 border border-gray-300 rounded-lg" %>
+        </div>
+      </div>
+      
+      <div class="flex gap-2">
+        <%= f.submit "Buscar", class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200" %>
+        <%= link_to "Limpar Filtros", companies_path, class: "bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg transition duration-200" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+    <div class="flex gap-6 text-sm">
+      <span><strong><%= @total_count %></strong> empresas no total</span>
+      <span class="text-green-700"><strong><%= @whatsapp_count %></strong> com WhatsApp</span>
+    </div>
+  </div>
+
+  <% if @companies.any? %>
+    <div class="space-y-4">
+      <% @companies.each do |company| %>
+        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition duration-200">
+          <div class="flex justify-between items-start">
+            <div class="flex-1">
+              <h2 class="text-xl font-semibold text-gray-900 mb-2"><%= company.name %></h2>
+              
+              <div class="space-y-1 text-sm text-gray-600 mb-3">
+                <% if company.category.present? %>
+                  <p><strong>Categoria:</strong> <%= company.category %></p>
+                <% end %>
+                <% if company.address.present? %>
+                  <p><strong>Endereço:</strong> <%= company.formatted_address %></p>
+                <% end %>
+                <% if company.rating.present? %>
+                  <p><strong>Avaliação:</strong> ⭐ <%= company.rating_stars %> (<%= company.reviews_count %> avaliações)</p>
+                <% end %>
+              </div>
+
+              <% if company.phones.any? %>
+                <div class="flex gap-3 flex-wrap">
+                  <% company.phones.each do |phone| %>
+                    <span class="inline-flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full text-sm">
+                      📞 <%= phone.formatted_number %>
+                      <% if phone.is_whatsapp? %>
+                        <span class="bg-green-500 text-white px-2 py-0.5 rounded text-xs">WhatsApp</span>
+                      <% end %>
+                    </span>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+
+            <div class="flex gap-2 ml-4">
+              <% if company.whatsapp_link %>
+                <%= link_to "WhatsApp", company.whatsapp_link, target: "_blank", class: "bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded transition duration-200" %>
+              <% end %>
+              <%= link_to "Detalhes", company_path(company), class: "bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded transition duration-200" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-6">
+      <%= paginate @companies %>
+    </div>
+  <% else %>
+    <div class="text-center py-12 bg-white border border-gray-200 rounded-lg">
+      <p class="text-gray-500 text-lg">Nenhuma empresa encontrada com os filtros aplicados</p>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,8 @@
+:concurrency: 5
+:queues:
+  - default
+  - scraping
+  - validation
+
+:schedule:
+  # Você pode adicionar jobs agendados aqui no futuro

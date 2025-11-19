@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  company: one
+  number: MyString
+  raw_number: MyString
+  country_code: MyString
+  is_mobile: false
+  is_whatsapp: false
+  whatsapp_verified_at: 2025-11-15 10:48:16
+  phone_type: 1
+
+two:
+  company: two
+  number: MyString
+  raw_number: MyString
+  country_code: MyString
+  is_mobile: false
+  is_whatsapp: false
+  whatsapp_verified_at: 2025-11-15 10:48:16
+  phone_type: 1

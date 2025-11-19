@@ -1,0 +1,110 @@
+<%#
+  AETHER-MOD:
+  A hierarquia tipográfica (Princípio 2) é tudo.
+  `tracking-tight` dá ao título um peso premium.
+%>
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+    <h1 class="text-4xl font-bold tracking-tight text-zinc-900 mb-6 md:mb-0">
+      Minhas Buscas
+    </h1>
+
+    <%#
+      AETHER-MOD:
+      O botão precisa ser tátil (Princípio 1).
+      Adicionamos `transform`, `ease-out` e `active:scale-[0.97]`.
+      O usuário *sente* o clique.
+    %>
+    <%= link_to "Nova Busca", new_search_path, class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 ease-out transform active:scale-[0.97] hover:shadow-lg" %>
+  </div>
+
+  <% if @searches.any? %>
+    <div class="space-y-5">
+      <% @searches.each do |search| %>
+        <%#
+          AETHER-MOD: O Card (Princípios 1 & 4).
+          1. `border-gray-200` removido. É ruído.
+          2. `rounded-xl` é mais moderno que `lg`.
+          3. `shadow-sm` é a base. `hover:shadow-lg` é a interação.
+          4. `transition-all duration-300 ease-out`: Coreografia.
+          5. `hover:-translate-y-1`: O card *levita* (Movimento Espacial).
+        %>
+        <div class="bg-white rounded-xl shadow-sm p-6 transition-all duration-300 ease-out hover:shadow-lg hover:-translate-y-1">
+          <div class="flex flex-col sm:flex-row justify-between items-start">
+
+            <div class="flex-1 mb-4 sm:mb-0">
+              <h2 class="text-xl font-semibold text-zinc-900 mb-3">
+                <%= search.query %> em <%= search.location %>
+              </h2>
+
+              <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-600 mb-5">
+                <div class="flex items-center gap-2">
+                  <strong class="text-zinc-800">Status:</strong>
+                  <%#
+                    AETHER-MOD: Badges (Princípio 5: Consistência).
+                    Cores de fundo sólidas são grosseiras. Usamos tons `50`
+                    com um `ring-1` sutil. É premium.
+                  %>
+                  <span class="
+                    text-xs font-medium px-3 py-1 rounded-full
+                    <%= 'bg-green-50 text-green-700 ring-1 ring-green-200' if search.completed? %>
+                    <%= 'bg-yellow-50 text-yellow-700 ring-1 ring-yellow-200' if search.processing? %>
+                    <%= 'bg-red-50 text-red-700 ring-1 ring-red-200' if search.failed? %>
+                    <%= 'bg-zinc-50 text-zinc-700 ring-1 ring-zinc-200' unless search.completed? || search.processing? || search.failed? %>
+                  ">
+                    <%= search.status_text %>
+                  </span>
+                </div>
+                <% if search.category.present? %>
+                  <span class="hidden sm:inline-block text-zinc-400">&middot;</span>
+                  <span><strong>Categoria:</strong> <%= search.category %></span>
+                <% end %>
+              </div>
+
+              <% if search.completed? %>
+                <%#
+                  AETHER-MOD: Alinhamento (Princípio 5).
+                  Usar `divide-x` força um alinhamento matemático.
+                %>
+                <div class="flex items-center divide-x divide-zinc-200 text-sm">
+                  <span class="pr-4 text-zinc-700"><strong><%= search.companies_found %></strong> empresas</span>
+                  <span class="px-4 text-green-700"><strong><%= search.whatsapp_found %></strong> com WhatsApp</span>
+                  <% if search.duration_in_seconds %>
+                    <span class="pl-4 text-zinc-500">Duração: <%= search.duration_in_seconds %>s</span>
+                  <% end %>
+                </div>
+              <% elsif search.failed? %>
+                <p class="text-red-600 text-sm"><%= search.error_message %></p>
+              <% end %>
+            </div>
+
+            <%#
+              AETHER-MOD: Botão Secundário (Princípio 5).
+              `bg-gray-100` parece um botão desabilitado.
+              Um botão secundário premium usa `ring-1` e fundo branco.
+              Também é tátil.
+            %>
+            <div class="flex-shrink-0">
+              <%= link_to "Ver Resultados", search_path(search), class: "text-zinc-700 bg-white hover:bg-zinc-50 ring-1 ring-zinc-200 font-medium py-2 px-4 rounded-lg transition-all duration-150 ease-out active:scale-[0.97] transform" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-8">
+      <%= paginate @searches %>
+    </div>
+  <% else %>
+    <%#
+      AETHER-MOD: Empty State (Princípio 3: Vazio).
+      Não é um "nada". É um "vazio intencional".
+      Vamos enquadrá-lo com uma borda tracejada para mostrar que
+      é um espaço esperando para ser preenchido.
+    %>
+    <div class="text-center py-24 bg-white rounded-xl border-2 border-dashed border-zinc-300">
+      <p class="text-zinc-600 text-lg mb-6">Você ainda não fez nenhuma busca</p>
+      <%= link_to "Criar minha primeira busca", new_search_path, class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg inline-block transition-all duration-200 ease-out transform active:scale-[0.97] hover:shadow-lg" %>
+    </div>
+  <% end %>
+</div>
