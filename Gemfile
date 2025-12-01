@@ -55,7 +55,7 @@ gem "kaminari", "~> 1.2"
 gem "ransack", "~> 4.2"
 
 # Phone validation
-gem "phonelib", "~> 0.9"
+gem "phonelib", "~> 0.10"
 
 # Geolocation
 gem "geocoder", "~> 1.8"

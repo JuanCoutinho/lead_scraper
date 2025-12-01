@@ -241,7 +241,7 @@ GEM
     pg (1.6.2-x86_64-darwin)
     pg (1.6.2-x86_64-linux)
     pg (1.6.2-x86_64-linux-musl)
-    phonelib (0.10.13)
+    phonelib (0.10.14)
     pp (0.6.3)
       prettyprint
     prettyprint (0.2.0)
@@ -453,7 +453,7 @@ DEPENDENCIES
   kaminari (~> 1.2)
   nokogiri (~> 1.18)
   pg (~> 1.1)
-  phonelib (~> 0.9)
+  phonelib (~> 0.10)
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.1)
