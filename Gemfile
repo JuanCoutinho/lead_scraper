@@ -48,7 +48,7 @@ gem "httparty", "~> 0.22"
 gem "selenium-webdriver", "~> 4.27"
 
 # Background jobs
-gem "sidekiq", "~> 7.3"
+gem "sidekiq", "~> 8.1"
 
 # Pagination and search
 gem "kaminari", "~> 1.2"
