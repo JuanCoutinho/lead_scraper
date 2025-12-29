@@ -44,7 +44,7 @@ gem "image_processing", "~> 1.2"
 
 # Web scraping gems
 gem "nokogiri", "~> 1.18"
-gem "httparty", "~> 0.22"
+gem "httparty", "~> 0.24"
 gem "selenium-webdriver", "~> 4.27"
 
 # Background jobs
